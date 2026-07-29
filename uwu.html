@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Míri Yafa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF3E1;
+    --paper:#FFFDF7;
+    --forest:#1F4B3C;
+    --forest-light:#3B8264;
+    --gold:#E3A11B;
+    --moss:#8A9A3B;
+    --ink:#2B2417;
+    --ink-soft:#6E6650;
+    --line:#E6D9BA;
+    --sand:#F1E6C9;
+    --radius:14px;
+    --radius-sm:9px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 0%, rgba(227,161,27,.10), transparent 45%),
+      radial-gradient(circle at 100% 20%, rgba(59,130,100,.08), transparent 40%);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1, h2, h5{ font-family:'Fredoka', sans-serif; font-weight:600; margin:0; }
+
+  :focus-visible{ outline:2.5px solid var(--forest); outline-offset:2px; border-radius:4px; }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    max-width:920px;
+    margin:0 auto;
+    padding:1.1rem 1.5rem 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .topbar-marcas{ display:flex; align-items:center; gap:.85rem; }
+  .marca-img{
+    display:block;
+    height:44px;
+    width:auto;
+    max-width:150px;
+    object-fit:contain;
+    border-radius:6px;
+  }
+  .marca-fallback{
+    height:44px;
+    padding:0 .7rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--sand);
+    color:var(--forest);
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:.75rem;
+    border-radius:6px;
+    letter-spacing:.02em;
+  }
+  .topbar p{
+    margin:0;
+    font-size:.8rem;
+    font-weight:600;
+    color:var(--forest);
+    letter-spacing:.02em;
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:.4rem .8rem;
+    border-radius:999px;
+  }
+
+   /*Barrita con el grupo, wro y cccp*/
+  header{
+    padding:2.2rem 1.5rem 1.6rem;
+    max-width:920px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .brand{
+    color:var(--forest);
+    font-size:2.5rem;
+    letter-spacing:.01em;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.55rem;
+  }
+  .brand .leaf{ width:2rem; height:2rem; flex-shrink:0; color:var(--forest-light); }
+  header .tagline{
+    font-family:'Inter', sans-serif;
+    font-weight:500;
+    color:var(--forest-light);
+    font-size:1.05rem;
+    margin:.5rem 0 0;
+  }
+
+  .status-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.75rem;
+    margin-top:1.5rem;
+    flex-wrap:wrap;
+  }
+
+  /*botones*/
+  button{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    border:none;
+    border-radius:999px;
+    padding:.62rem 1.2rem;
+    cursor:pointer;
+    font-size:.87rem;
+    transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  button:active{ transform:translateY(1px); }
+  .btn-primary{ background:var(--forest); color:#fff; }
+  .btn-primary:hover{ background:var(--forest-light); box-shadow:0 6px 16px rgba(31,75,60,.25); transform:translateY(-1px); }
+  .btn-outline{ background:var(--paper); color:var(--forest); border:1.5px solid var(--forest); }
+  .btn-outline:hover{ background:var(--forest); color:#fff; transform:translateY(-1px); }
+  .btn-ghost{ background:var(--sand); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--line); }
+
+  main{ max-width:920px; margin:0 auto; padding:0 1.5rem 3.5rem; }
+
+  /*info de caimi */
+  .info{
+    display:flex;
+    align-items:center;
+    gap:1.4rem;
+    background:linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+    border-radius:var(--radius);
+    padding:1.4rem 1.6rem;
+    max-width:920px;
+    margin:0 auto 2rem;
+    text-align:left;
+    box-shadow:0 10px 30px rgba(31,75,60,.18);
+  }
+  .info-img{
+    width:104px;
+    height:104px;
+    object-fit:cover;
+    border-radius:12px;
+    flex-shrink:0;
+    border:3px solid rgba(255,255,255,.35);
+    background:var(--sand);
+  }
+  .info-img-fallback{
+    width:104px;
+    height:104px;
+    border-radius:12px;
+    flex-shrink:0;
+    border:3px solid rgba(255,255,255,.35);
+    background:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.4rem;
+  }
+  .info-texto h5{
+    color:#fff;
+    font-size:1.15rem;
+    margin-bottom:.4rem;
+  }
+  .info-texto p{
+    margin:0;
+    font-size:.9rem;
+    color:rgba(255,255,255,.88);
+    line-height:1.6;
+  }
+  @media (max-width:560px){
+    .info{ flex-direction:column; text-align:center; }
+    .info-texto{ text-align:center; }
+  }
+  .tabs{
+    max-width:920px; margin:0 auto; padding:0 1.5rem;
+    display:flex; gap:.6rem;
+  }
+  .tab-btn{
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .tab-btn.activa{
+    background:var(--forest);
+    border-color:var(--forest);
+    color:#fff;
+  }
+  .tab-btn:hover:not(.activa){ border-color:var(--forest); color:var(--forest); }
+
+  form.card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.6rem;
+    display:grid;
+    gap:1rem;
+    margin:1.6rem 0 2.2rem;
+    box-shadow:0 2px 10px rgba(43,36,23,.04);
+  }
+  form.card h2{ color:var(--forest); font-size:1.2rem; margin-bottom:.15rem; }
+  label{ font-size:.83rem; color:var(--ink-soft); font-weight:600; display:block; margin-bottom:.35rem; }
+  input, select, textarea{
+    width:100%;
+    padding:.65rem .8rem;
+    border-radius:var(--radius-sm);
+    border:1.5px solid var(--line);
+    background:#fff;
+    font-family:'Inter', sans-serif;
+    font-size:.95rem;
+    color:var(--ink);
+    transition:border-color .15s ease;
+  }
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--forest-light);
+    outline:none;
+  }
+  textarea{ resize:vertical; min-height:120px; }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  @media (max-width:520px){ .row2{ grid-template-columns:1fr; } }
+
+  /* cartitas */
+  .cards-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:1rem;
+  }
+  .cards-header h2{ color:var(--forest); font-size:1.2rem; }
+  #contador, #contadorHistorias{ font-size:.85rem; color:var(--ink-soft); font-weight:600; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:1.1rem; }
+
+  .tarjeta{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1.1rem 1.2rem 1.2rem;
+    position:relative;
+    overflow:hidden;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .tarjeta:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(43,36,23,.08); }
+  .tarjeta::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:6px;
+    background:var(--gold);
+  }
+  .tarjeta.indigena::before{ background:var(--moss); }
+  .categoria{
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--gold);
+    font-weight:700;
+    margin-top:.5rem;
+  }
+  .tarjeta.indigena .categoria{ color:var(--moss); }
+  .palabra{ font-family:'Fredoka', sans-serif; font-size:1.35rem; color:var(--forest); margin:.25rem 0 .3rem; }
+  .significado{ font-size:.9rem; color:var(--ink-soft); margin:0 0 1rem; }
+  .historia.significado{ -webkit-line-clamp:4; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; }
+  .acciones{ display:flex; gap:.5rem; flex-wrap:wrap; }
+  .acciones button{ padding:.42rem .75rem; font-size:.78rem; }
+  .vacio{
+    color:var(--ink-soft);
+    font-size:.92rem;
+    padding:2rem 1rem;
+    text-align:center;
+    border:1.5px dashed var(--line);
+    border-radius:var(--radius);
+    grid-column:1/-1;
+  }
+
+  footer{
+    max-width:920px; margin:0 auto; padding:0 1.5rem 3rem;
+    font-size:.82rem; color:var(--ink-soft);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-marcas">
+    <img class="marca-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxq1cjHIqIdl39HH-h3H20B-7IQMD-0nxQ5FDcNiKY6Q&s=10" alt="Logo Colegio Científico de Puntarenas" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'marca-fallback',textContent:'CCP'}))">
+    <img class="marca-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRANgr6M-kFjwr4ttfYXuMaqK3rmT12hDrwehBIyC8nUA&s=10" alt="Logo equipo Vostok" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'marca-fallback',textContent:'VOSTOK'}))">
+  </div>
+  <p>Colegio Científico de Puntarenas · Equipo Vostok</p>
+</div>
+
+<header>
+  <h1 class="brand">
+    <svg class="leaf" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M3 21C3 21 3 12 9 8C15 4 21 3 21 3C21 3 20 9 16 13C12 17 3 21 3 21Z" fill="currentColor" opacity=".85"/>
+      <path d="M3 21C6 18 9 15 21 3" stroke="#FBF3E1" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    Míri yafa
+  </h1>
+  <p class="tagline">Los recuerdos no son cosas del pasado, son enseñanzas para el futuro</p>
+  <div class="status-row">
+    <button class="btn-outline" id="btnExportar" type="button">⭳ Exportar datos</button>
+    <button class="btn-outline" id="btnImportar" type="button">⭱ Importar datos</button>
+    <input type="file" id="archivoImportar" accept=".json" style="display:none">
+  </div>
+</header>
+
+<main>
+  <div class="info">
+    <img class="info-img" src="c:\Users\Deysha\Downloads\caimitovostok.jpeg" alt="Caimito, el robot cultural" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'info-img-fallback',textContent:'🤖'}))">
+    <div class="info-texto">
+      <h5>¡Te presento a Caimito!</h5>
+      <p>
+        Caimito es un robot diseñado para ayudar a los jóvenes a aprender sobre la cultura de nuestro país,
+        que va desde frases y vocabulario nuestros, hasta un enfoque en el aprendizaje de lenguas indígenas.
+        De la misma manera se pueden compartir historias para que nuestros jóvenes puedan empaparse con nuestra cultura.
+        Únicamente debés conectar a Caimito y compartirle la información.
+      </p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="btn-outline tab-btn activa" id="tabPalabras" onclick="cambiarPestana('palabras')"> Palabras</button>
+    <button class="btn-outline tab-btn" id="tabHistorias" onclick="cambiarPestana('historias')"> Historias</button>
+  </div>
+
+  <section id="seccionPalabras">
+    <form class="card" id="form">
+      <h2>Agregar tarjeta nueva</h2>
+      <div class="row2">
+        <div>
+          <label for="palabra">Palabra</label>
+          <input id="palabra" placeholder="Ej: pura vida" required>
+        </div>
+        <div>
+          <label for="categoria">Categoría</label>
+          <select id="categoria" onchange="mostrarIdioma('idiomaWrap', this.value)">
+            <option value="tico">Cultura costarricense</option>
+            <option value="indigena">Lengua indígena</option>
+          </select>
+        </div>
+      </div>
+      <div id="idiomaWrap" style="display:none">
+        <label for="idioma">¿Cuál lengua indígena?</label>
+        <select id="idioma">
+          <option value="Boruca">Boruca</option>
+          <option value="Térraba">Térraba</option>
+          <option value="Malecu">Malecu</option>
+          <option value="Bribri">Bribri</option>
+          <option value="Cabécar">Cabécar</option>
+          <option value="Guaymí (Ngäbe)">Guaymí (Ngäbe)</option>
+          <option value="Buglere">Buglere</option>
+        </select>
+      </div>
+      <div>
+        <label for="significado">Significado</label>
+        <input id="significado" placeholder="Ej: todo está bien, saludo" required>
+      </div>
+      <div>
+        <button class="btn-primary" type="submit">Guardar tarjeta</button>
+      </div>
+    </form>
+
+    <div class="cards-header">
+      <h2>Tarjetas guardadas</h2>
+      <span id="contador">0 palabras</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="seccionHistorias" style="display:none">
+    <form class="card" id="formHistoria">
+      <h2>Agregar historia nueva</h2>
+      <div class="row2">
+        <div>
+          <label for="tituloHistoria">Título</label>
+          <input id="tituloHistoria" placeholder="Ej: La leyenda de la Segua" required>
+        </div>
+        <div>
+          <label for="categoriaHistoria">Origen</label>
+          <select id="categoriaHistoria" onchange="mostrarIdioma('idiomaWrapHistoria', this.value)">
+            <option value="tico">Historia propia</option>
+            <option value="indigena">Historia indígena</option>
+          </select>
+        </div>
+      </div>
+      <div id="idiomaWrapHistoria" style="display:none">
+        <label for="idiomaHistoria">¿Cuál es el pueblo indígena?</label>
+        <select id="idiomaHistoria">
+          <option value="Boruca">Boruca</option>
+          <option value="Térraba">Térraba</option>
+          <option value="Malecu">Malecu</option>
+          <option value="Bribri">Bribri</option>
+          <option value="Cabécar">Cabécar</option>
+          <option value="Guaymí (Ngäbe)">Ngäbe</option>
+          <option value="Buglere">Buglé</option>
+        </select>
+      </div>
+      <div>
+        <label for="textoHistoria">Historia</label>
+        <textarea id="textoHistoria" placeholder="Escribí la historia completa aquí..." required></textarea>
+      </div>
+      <div>
+        <button class="btn-primary" type="submit">Guardar historia</button>
+      </div>
+    </form>
+
+    <div class="cards-header">
+      <h2>Historias guardadas</h2>
+      <span id="contadorHistorias">0 historias</span>
+    </div>
+    <div class="grid" id="gridHistorias"></div>
+  </section>
+</main>
+
+<footer>
+  Todo se guarda en este navegador (sin internet, sin nube). Cuando terminés de agregar palabras e historias,
+  presioná "Exportar datos" para generar el archivo JSON que utilizará Caimito.
+</footer>
+
+<script>
+  const LS_KEY = 'crWords';
+  let palabras = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+
+  function mostrarIdioma(idWrap, valor){
+    document.getElementById(idWrap).style.display = (valor === 'indigena') ? '' : 'none';
+  }
+
+  const grid = document.getElementById('grid');
+  const contador = document.getElementById('contador');
+  const form = document.getElementById('form');
+
+  function guardar(){
+    localStorage.setItem(LS_KEY, JSON.stringify(palabras));
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    contador.textContent = palabras.length + (palabras.length === 1 ? ' palabra' : ' palabras');
+    if(palabras.length === 0){
+      grid.innerHTML = '<p class="vacio">Todavía no hay tarjetas. Agregá la primera arriba.</p>';
+      return;
+    }
+    palabras.forEach((p, i) => {
+      const div = document.createElement('div');
+      div.className = 'tarjeta' + (p.categoria === 'indigena' ? ' indigena' : '');
+      const etiqueta = p.categoria === 'indigena' ? ('Lengua indígena · ' + p.idioma) : 'Costarriqueñismo';
+      div.innerHTML = `
+        <div class="categoria">${etiqueta}</div>
+        <div class="palabra">${p.palabra}</div>
+        <p class="significado">${p.significado}</p>
+        <div class="acciones">
+          <button class="btn-outline" data-accion="escuchar" data-i="${i}">🔊 Escuchar</button>
+          <button class="btn-outline" data-accion="enviar" data-i="${i}">📟 Enviar al Arduino</button>
+          <button class="btn-ghost" data-accion="borrar" data-i="${i}">Borrar</button>
+        </div>`;
+      grid.appendChild(div);
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const palabra = document.getElementById('palabra').value.trim();
+    const significado = document.getElementById('significado').value.trim();
+    const categoria = document.getElementById('categoria').value;
+    const idioma = document.getElementById('idioma').value;
+    if(!palabra || !significado) return;
+    palabras.unshift({ palabra, significado, categoria, idioma: categoria === 'indigena' ? idioma : null });
+    guardar();
+    render();
+    form.reset();
+    mostrarIdioma('idiomaWrap', 'tico');
+  });
+
+  grid.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-accion]');
+    if(!btn) return;
+    const i = Number(btn.dataset.i);
+    const p = palabras[i];
+    const accion = btn.dataset.accion;
+
+    if(accion === 'borrar'){
+      palabras.splice(i, 1);
+      guardar();
+      render();
+    }
+    if(accion === 'escuchar'){
+      const u = new SpeechSynthesisUtterance(p.palabra);
+      u.lang = 'es-CR';
+      speechSynthesis.speak(u);
+    }
+    if(accion === 'enviar'){
+      await enviarAlArduino(p.palabra, p.significado);
+    }
+  });
+  async function enviarAlArduino(palabra, significado){
+    alert('La conexión directa fue reemplazada por la exportación del archivo JSON para Caimito.');
+  }
+
+  // --- Historias ---
+  const LS_KEY_HIST = 'crStories';
+  let historias = JSON.parse(localStorage.getItem(LS_KEY_HIST) || '[]');
+
+  const gridHistorias = document.getElementById('gridHistorias');
+  const contadorHistorias = document.getElementById('contadorHistorias');
+  const formHistoria = document.getElementById('formHistoria');
+
+  function guardarHistorias(){
+    localStorage.setItem(LS_KEY_HIST, JSON.stringify(historias));
+  }
+
+  function renderHistorias(){
+    gridHistorias.innerHTML = '';
+    contadorHistorias.textContent = historias.length + (historias.length === 1 ? ' historia' : ' historias');
+    if(historias.length === 0){
+      gridHistorias.innerHTML = '<p class="vacio">Todavía no hay historias. Agregá la primera arriba.</p>';
+      return;
+    }
+    historias.forEach((h, i) => {
+      const div = document.createElement('div');
+      div.className = 'tarjeta historia' + (h.categoria === 'indigena' ? ' indigena' : '');
+      const etiqueta = h.categoria === 'indigena' ? ('Lengua indígena · ' + h.idioma) : 'Costarriqueñismo';
+      div.innerHTML = `
+        <div class="categoria">${etiqueta}</div>
+        <div class="palabra">${h.titulo}</div>
+        <p class="significado historia">${h.texto}</p>
+        <div class="acciones">
+          <button class="btn-outline" data-accion="escuchar" data-i="${i}">🔊 Escuchar</button>
+          <button class="btn-outline" data-accion="enviar" data-i="${i}">📟 Enviar título</button>
+          <button class="btn-ghost" data-accion="borrar" data-i="${i}">Borrar</button>
+        </div>`;
+      gridHistorias.appendChild(div);
+    });
+  }
+
+  formHistoria.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const titulo = document.getElementById('tituloHistoria').value.trim();
+    const texto = document.getElementById('textoHistoria').value.trim();
+    const categoria = document.getElementById('categoriaHistoria').value;
+    const idioma = document.getElementById('idiomaHistoria').value;
+    if(!titulo || !texto) return;
+    historias.unshift({ titulo, texto, categoria, idioma: categoria === 'indigena' ? idioma : null });
+    guardarHistorias();
+    renderHistorias();
+    formHistoria.reset();
+    mostrarIdioma('idiomaWrapHistoria', 'tico');
+  });
+
+  gridHistorias.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-accion]');
+    if(!btn) return;
+    const i = Number(btn.dataset.i);
+    const h = historias[i];
+    const accion = btn.dataset.accion;
+
+    if(accion === 'borrar'){
+      historias.splice(i, 1);
+      guardarHistorias();
+      renderHistorias();
+    }
+    if(accion === 'escuchar'){
+      const u = new SpeechSynthesisUtterance(h.titulo + '. ' + h.texto);
+      u.lang = 'es-CR';
+      speechSynthesis.speak(u);
+    }
+    if(accion === 'enviar'){
+      await enviarAlArduino(h.titulo, 'Historia');
+    }
+  });
+
+  // --- Cambiar entre pestañas ---
+  function cambiarPestana(cual){
+    const esPalabras = cual === 'palabras';
+    document.getElementById('seccionPalabras').style.display = esPalabras ? '' : 'none';
+    document.getElementById('seccionHistorias').style.display = esPalabras ? 'none' : '';
+    document.getElementById('tabPalabras').classList.toggle('activa', esPalabras);
+    document.getElementById('tabHistorias').classList.toggle('activa', !esPalabras);
+  }
+
+  const btnExportar = document.getElementById('btnExportar');
+  btnExportar.addEventListener('click', () => {
+    const datos = { palabras, historias };
+    const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'caimito-datos.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  render();
+
+  const btnImportar = document.getElementById('btnImportar');
+  const archivoImportar = document.getElementById('archivoImportar');
+  btnImportar.addEventListener('click', () => archivoImportar.click());
+  archivoImportar.addEventListener('change', (e) => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = (ev) => {
+      try{
+        const d = JSON.parse(ev.target.result);
+        palabras = d.palabras || [];
+        historias = d.historias || [];
+        guardar();
+        guardarHistorias();
+        render();
+        renderHistorias();
+        alert('Datos importados correctamente.');
+      }catch(err){ alert('El archivo no es válido.'); }
+    };
+    r.readAsText(f);
+  });
+
+  renderHistorias();
+</script>
+</body>
+</html>
